@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的库 - 暗色调设计</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Microsoft YaHei', sans-serif;
+        }
+
+        body {
+            background-color: #121212;
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* 顶部导航栏 - 与首页保持一致 */
+        .header {
+            background-color: #1e1e1e;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #bb86fc;
+            text-decoration: none;
+        }
+
+        .nav-left {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-left a {
+            text-decoration: none;
+            color: #e0e0e0;
+            font-weight: 500;
+            padding: 5px 10px;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+
+        .nav-left a:hover {
+            background-color: #2d2d2d;
+            color: #bb86fc;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .user-section {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #3700b3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            cursor: pointer;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .user-avatar:hover {
+            background-color: #6200ee;
+        }
+
+        .user-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .user-menu {
+            position: absolute;
+            top: 50px;
+            right: 0;
+            background: #1e1e1e;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            border-radius: 4px;
+            width: 150px;
+            padding: 10px 0;
+            display: none;
+            z-index: 10;
+            border: 1px solid #333;
+        }
+
+        .user-menu.active {
+            display: block;
+        }
+
+        .user-menu a {
+            display: block;
+            padding: 10px 15px;
+            text-decoration: none;
+            color: #e0e0e0;
+            transition: all 0.3s;
+        }
+
+        .user-menu a:hover {
+            background-color: #2d2d2d;
+            color: #bb86fc;
+        }
+
+        /* 库页面主体内容 */
+        .library-content {
+            padding: 40px 0;
+            min-height: 70vh;
+        }
+
+        .page-title {
+            font-size: 28px;
+            margin-bottom: 30px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #bb86fc;
+            display: inline-block;
+        }
+
+        .library-layout {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 30px;
+        }
+
+        /* 左侧边栏 */
+        .library-sidebar {
+            background: #1e1e1e;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            height: fit-content;
+        }
+
+        .search-box {
+            margin-bottom: 25px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #444;
+            border-radius: 4px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+            background-color: #2d2d2d;
+            color: #e0e0e0;
+        }
+
+        .search-box input:focus {
+            border-color: #bb86fc;
+            outline: none;
+        }
+
+        .search-box input::placeholder {
+            color: #888;
+        }
+
+        .category-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .category-item {
+            padding: 12px 15px;
+            background: #2d2d2d;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .category-item:hover {
+            background: #333;
+        }
+
+        .category-item.active {
+            background: #3700b3;
+            color: white;
+        }
+
+        .category-name {
+            font-weight: 500;
+        }
+
+        .item-count {
+            color: #aaa;
+            font-size: 14px;
+            background: #1e1e1e;
+            padding: 2px 8px;
+            border-radius: 12px;
+        }
+
+        .category-item.active .item-count {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+
+        /* 右侧内容区域 */
+        .library-main {
+            background: #1e1e1e;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            min-height: 500px;
+        }
+
+        .item-details {
+            display: none;
+        }
+
+        .item-details.active {
+            display: block;
+        }
+
+        .item-header {
+            display: flex;
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+
+        /* 修改游戏详情图片容器样式 */
+        .item-image {
+            position: relative; /* 添加相对定位 */
+            width: 300px;
+            height: 200px;
+            background: #2d2d2d;
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #444;
+        }
+
+        /* 确保图片完全覆盖容器 */
+        .item-image img {
+            position: absolute; /* 使用绝对定位覆盖整个容器 */
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* 确保错误提示也完全覆盖容器 */
+        .item-image-placeholder {
+            position: absolute; /* 使用绝对定位覆盖整个容器 */
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #888;
+            font-size: 14px;
+            background: #2d2d2d; /* 添加背景色确保完全覆盖 */
+        }
+
+        .item-info {
+            flex: 1;
+        }
+
+        .item-title {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: #e0e0e0;
+        }
+
+        .item-meta {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        .item-description {
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .item-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .action-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .primary-btn {
+            background: #bb86fc;
+            color: #121212;
+        }
+
+        .primary-btn:hover {
+            background: #9c6de0;
+        }
+
+        .secondary-btn {
+            background: #3700b3;
+            color: white;
+        }
+
+        .secondary-btn:hover {
+            background: #6200ee;
+        }
+
+        .item-stats {
+            background: #2d2d2d;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .stats-title {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: #bb86fc;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-label {
+            color: #aaa;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .stat-value {
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        /* 空状态 */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #aaa;
+        }
+
+        .empty-state i {
+            font-size: 64px;
+            margin-bottom: 20px;
+            color: #555;
+        }
+
+        .empty-state h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #e0e0e0;
+        }
+
+        /* 页脚 - 与首页保持一致 */
+        .footer {
+            background-color: #1e1e1e;
+            color: #e0e0e0;
+            padding: 30px 0;
+            margin-top: 50px;
+            border-top: 1px solid #333;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 200px;
+            margin-bottom: 20px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 15px;
+            font-size: 18px;
+            color: #bb86fc;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section ul li a {
+            color: #aaa;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section ul li a:hover {
+            color: #bb86fc;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+            margin-top: 20px;
+            color: #888;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .library-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .item-header {
+                flex-direction: column;
+            }
+
+            .item-image {
+                width: 100%;
+                height: 200px;
+            }
+
+            .nav-left, .nav-right {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .top-nav {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .user-section {
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+<!-- 顶部导航栏 -->
+<header class="header">
+    <div class="container">
+        <div class="top-nav">
+            <div class="nav-left">
+                <a href="/" class="logo">邮差商城</a>
+                <a href="/">首页</a>
+                <a href="/cart">购物车</a>
+                <a href="#" class="active">库</a>
+            </div>
+
+            <div class="nav-right">
+                <div class="user-section">
+                    <div class="user-avatar" id="userAvatar">
+                        <!-- 用户头像将通过JavaScript动态加载 -->
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="user-menu" id="userMenu">
+                        <a href="/user_center">用户中心</a>
+                        <a href="#" id="logoutLink">退出登录</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- 库页面主体内容 -->
+<main class="library-content">
+    <div class="container">
+        <h1 class="page-title">我的库</h1>
+
+        <div class="library-layout">
+            <!-- 左侧边栏 -->
+            <div class="library-sidebar">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="搜索物品...">
+                </div>
+
+                <div class="category-list" id="categoryList">
+                    <!-- 物品分类列表将通过JavaScript动态加载 -->
+                </div>
+            </div>
+
+            <!-- 右侧内容区域 -->
+            <div class="library-main">
+                <div class="empty-state" id="emptyState">
+                    <i class="fas fa-box-open"></i>
+                    <h3>暂无物品</h3>
+                    <p>您还没有任何物品，快去商城购买吧！</p>
+                </div>
+
+                <div class="item-details" id="itemDetails">
+                    <!-- 物品详情将通过JavaScript动态加载 -->
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- 页脚 -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>关于我们</h3>
+                <ul>
+                    <li><a href="#">公司简介</a></li>
+                    <li><a href="#">发展历程</a></li>
+                    <li><a href="#">联系我们</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>客户服务</h3>
+                <ul>
+                    <li><a href="#">帮助中心</a></li>
+                    <li><a href="#">售后服务</a></li>
+                    <li><a href="#">在线客服</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>商务合作</h3>
+                <ul>
+                    <li><a href="#">商家入驻</a></li>
+                    <li><a href="#">市场合作</a></li>
+                    <li><a href="#">品牌合作</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>关注我们</h3>
+                <ul>
+                    <li><a href="#">微信公众号</a></li>
+                    <li><a href="#">微博</a></li>
+                    <li><a href="#">抖音</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2023 商城 版权所有
+        </div>
+    </div>
+</footer>
+
+<script>
+    // 在全局作用域定义变量和函数
+    const categoryList = document.getElementById('categoryList');
+    const itemDetails = document.getElementById('itemDetails');
+    const emptyState = document.getElementById('emptyState');
+    const searchInput = document.getElementById('searchInput');
+
+    // 显示游戏列表
+    function displayGamesList(games) {
+        if (!categoryList) return;
+
+        categoryList.innerHTML = '';
+
+        games.forEach(game => {
+            const categoryItem = document.createElement('div');
+            categoryItem.className = 'category-item';
+            categoryItem.dataset.gameId = game.id;
+
+            categoryItem.innerHTML = `
+            <span class="category-name">${game.name}</span>
+            <span class="item-count">¥${game.purchasePrice || game.price || 0}</span>
+        `;
+
+            categoryList.appendChild(categoryItem);
+        });
+
+        // 默认选中第一个
+        if (games.length > 0) {
+            categoryList.children[0].classList.add('active');
+        }
+    }
+
+    // 显示游戏详情
+    function displayGameDetails(game) {
+        if (!itemDetails) return;
+
+        const purchasedDate = game.purchasedAt || '未知';
+        const lastPlayed = game.lastPlayed || '从未游玩';
+
+        itemDetails.innerHTML = `
+        <div class="item-header">
+            <div class="item-image">
+                ${game.image ? `<img src="imgs/game/${game.image}" alt="${game.name}" onerror="this.style.display='none'; this.parentNode.innerHTML='<div class=\"item-image-placeholder\">暂无图片</div>` :
+            '<div class="item-image-placeholder">暂无图片</div>'}
+            </div>
+            <div class="item-info">
+                <h2 class="item-title">${game.name}</h2>
+                <div class="item-meta">
+                    <span>分类: ${game.category || game.productName || '未分类'}</span>
+                    <span>购买时间: ${purchasedDate}</span>
+                    <span>原价: ¥${game.price || 0}</span>
+                </div>
+                <div class="item-description">
+                    ${game.description || game.shortDescription || '暂无描述'}
+                </div>
+                ${game.introduction ? `
+                <div class="item-description" style="margin-top: 15px;">
+                    <strong>详细介绍:</strong><br>
+                    ${game.introduction}
+                </div>
+                ` : ''}
+                <div class="item-actions">
+                    <button class="action-btn primary-btn" onclick="launchGame(${game.id})">启动游戏</button>
+                    <button class="action-btn secondary-btn" onclick="viewAchievements(${game.id})">查看成就</button>
+                </div>
+            </div>
+        </div>
+        <div class="item-stats">
+            <h3 class="stats-title">游戏统计</h3>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="stat-label">购买价格</span>
+                    <span class="stat-value">¥${game.purchasePrice || game.price || 0}</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">游戏时长</span>
+                    <span class="stat-value">${game.playTime || '0小时'}</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">成就进度</span>
+                    <span class="stat-value">${game.achievements || '0/0'}</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">最后游玩</span>
+                    <span class="stat-value">${lastPlayed}</span>
+                </div>
+            </div>
+        </div>
+    `;
+
+        if (emptyState) emptyState.style.display = 'none';
+        itemDetails.classList.add('active');
+    }
+
+    // 显示游戏详情
+    function showGameDetails(gameId) {
+        fetch(`/api/game/${gameId}`)
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    displayGameDetails(data.game);
+
+                    // 更新选中状态
+                    const categoryItems = document.querySelectorAll('.category-item');
+                    categoryItems.forEach(item => {
+                        item.classList.remove('active');
+                        if (item.dataset.gameId == gameId) {
+                            item.classList.add('active');
+                        }
+                    });
+                } else {
+                    console.error('Failed to load game details:', data.message);
+                }
+            })
+            .catch(error => {
+                console.error('Error loading game details:', error);
+            });
+    }
+
+    // 启动游戏
+    function launchGame(gameId) {
+        alert(`启动游戏 ID: ${gameId}`);
+        // 这里可以添加实际启动游戏的逻辑
+    }
+
+    // 查看成就
+    function viewAchievements(gameId) {
+        alert(`查看游戏 ${gameId} 的成就`);
+        // 这里可以添加查看成就的逻辑
+    }
+
+    // 加载用户游戏
+    function loadUserGames() {
+        fetch('/api/user/games')
+            .then(response => response.json())
+            .then(data => {
+                if (data.success && data.games && data.games.length > 0) {
+                    // 有游戏，显示游戏列表
+                    displayGamesList(data.games);
+                    if (emptyState) emptyState.style.display = 'none';
+
+                    // 默认显示第一个游戏的详情
+                    if (data.games.length > 0) {
+                        showGameDetails(data.games[0].id);
+                    }
+                } else {
+                    // 没有游戏，显示空状态
+                    if (emptyState) emptyState.style.display = 'block';
+                    if (itemDetails) itemDetails.style.display = 'none';
+                }
+            })
+            .catch(error => {
+                console.error('Error loading user games:', error);
+                if (emptyState) emptyState.style.display = 'block';
+                if (itemDetails) itemDetails.style.display = 'none';
+            });
+    }
+
+    // 设置事件监听器
+    function setupEventListeners() {
+        // 游戏分类点击事件
+        if (categoryList) {
+            categoryList.addEventListener('click', function (e) {
+                const categoryItem = e.target.closest('.category-item');
+                if (categoryItem) {
+                    const gameId = categoryItem.dataset.gameId;
+                    showGameDetails(gameId);
+                }
+            });
+        }
+
+        // 搜索框输入事件
+        if (searchInput) {
+            searchInput.addEventListener('input', function () {
+                const searchTerm = this.value.toLowerCase();
+                const categoryItems = document.querySelectorAll('.category-item');
+
+                categoryItems.forEach(item => {
+                    const gameName = item.querySelector('.category-name').textContent.toLowerCase();
+                    if (gameName.includes(searchTerm)) {
+                        item.style.display = 'flex';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        }
+    }
+
+    // 更新用户头像
+    function updateUserAvatar(user) {
+        const userAvatar = document.getElementById('userAvatar');
+        if (userAvatar && user.avatar) {
+            userAvatar.innerHTML = `<img src="${user.avatar}" alt="用户头像">`;
+        }
+    }
+
+    // 页面加载完成后的初始化
+    window.addEventListener('DOMContentLoaded', function () {
+        console.log("库页面加载完成");
+
+        // 检查登录状态
+        fetch('/api/checkLogin')
+            .then(response => response.json())
+            .then(data => {
+                if (!data.success || !data.user) {
+                    // 用户未登录，重定向到首页
+                    console.log("未登录，重定向到首页");
+                    alert('请先登录！');
+                    window.location.href = '/';
+                    return;
+                }
+
+                // 用户已登录，更新用户头像和菜单
+                updateUserAvatar(data.user);
+
+                // 加载用户游戏
+                loadUserGames();
+                setupEventListeners();
+            })
+            .catch(error => {
+                console.error('Error checking login status:', error);
+                alert('网络错误，请重试');
+                window.location.href = '/';
+            });
+    });
+
+    // 用户菜单显示/隐藏
+    document.addEventListener('DOMContentLoaded', function() {
+        const userAvatar = document.getElementById('userAvatar');
+        const userMenu = document.getElementById('userMenu');
+
+        if (userAvatar && userMenu) {
+            userAvatar.addEventListener('click', function() {
+                userMenu.classList.toggle('active');
+            });
+
+            // 点击其他地方隐藏菜单
+            document.addEventListener('click', function(e) {
+                if (!userAvatar.contains(e.target) && !userMenu.contains(e.target)) {
+                    userMenu.classList.remove('active');
+                }
+            });
+        }
+
+        // 退出登录
+        const logoutLink = document.getElementById('logoutLink');
+        if (logoutLink) {
+            logoutLink.addEventListener('click', function(e) {
+                e.preventDefault();
+                // 这里添加退出登录的逻辑
+                fetch('/api/logout', { method: 'POST' })
+                    .then(() => {
+                        window.location.href = '/';
+                    });
+            });
+        }
+    });
+</script>
+</body>
+</html>

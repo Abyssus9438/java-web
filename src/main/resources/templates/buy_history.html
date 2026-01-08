@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>购买记录 - 暗色调设计</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Microsoft YaHei', sans-serif;
+        }
+
+        body {
+            background-color: #121212;
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* 顶部导航栏 - 与首页保持一致 */
+        .header {
+            background-color: #1e1e1e;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #bb86fc;
+            text-decoration: none;
+        }
+
+        .nav-left {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-left a {
+            text-decoration: none;
+            color: #e0e0e0;
+            font-weight: 500;
+            padding: 5px 10px;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+
+        .nav-left a:hover {
+            background-color: #2d2d2d;
+            color: #bb86fc;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .user-section {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #3700b3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            cursor: pointer;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .user-avatar:hover {
+            background-color: #6200ee;
+        }
+
+        .user-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .user-menu {
+            position: absolute;
+            top: 50px;
+            right: 0;
+            background: #1e1e1e;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            border-radius: 4px;
+            width: 150px;
+            padding: 10px 0;
+            display: none;
+            z-index: 10;
+            border: 1px solid #333;
+        }
+
+        .user-menu.active {
+            display: block;
+        }
+
+        .user-menu a {
+            display: block;
+            padding: 10px 15px;
+            text-decoration: none;
+            color: #e0e0e0;
+            transition: all 0.3s;
+        }
+
+        .user-menu a:hover {
+            background-color: #2d2d2d;
+            color: #bb86fc;
+        }
+
+        /* 购买记录页面主体内容 */
+        .purchase-content {
+            padding: 40px 0;
+            min-height: 70vh;
+        }
+
+        .page-title {
+            font-size: 28px;
+            margin-bottom: 30px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #bb86fc;
+            display: inline-block;
+        }
+
+        /* 页面头部 */
+        .purchase-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 15px 20px;
+            background: #1e1e1e;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .purchase-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .purchase-count {
+            font-size: 16px;
+            color: #e0e0e0;
+        }
+
+        .purchase-count span {
+            color: #bb86fc;
+            font-weight: bold;
+        }
+
+        .purchase-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .action-btn {
+            padding: 8px 16px;
+            background: #2d2d2d;
+            color: #e0e0e0;
+            border: 1px solid #444;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .action-btn:hover {
+            background: #3700b3;
+            border-color: #3700b3;
+        }
+
+        /* 购买记录列表 */
+        .purchase-list {
+            background: #1e1e1e;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .purchase-item {
+            padding: 20px;
+            border-bottom: 1px solid #333;
+            transition: all 0.3s;
+        }
+
+        .purchase-item:hover {
+            background: #2d2d2d;
+        }
+
+        .purchase-item:last-child {
+            border-bottom: none;
+        }
+
+        .purchase-header-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #444;
+        }
+
+        .order-time {
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        .order-status {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .status-completed {
+            background: #03dac6;
+            color: #121212;
+        }
+
+        .status-pending {
+            background: #bb86fc;
+            color: #121212;
+        }
+
+        .status-cancelled {
+            background: #cf6679;
+            color: white;
+        }
+
+        .purchase-details {
+            display: flex;
+            gap: 20px;
+        }
+
+        .item-image {
+            width: 100px;
+            height: 100px;
+            background: #2d2d2d;
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #444;
+            flex-shrink: 0;
+        }
+
+        .item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .item-image-placeholder {
+            color: #888;
+            font-size: 12px;
+        }
+
+        .item-details {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .item-info {
+            margin-bottom: 15px;
+        }
+
+        .item-name {
+            font-size: 18px;
+            font-weight: 500;
+            margin-bottom: 5px;
+            color: #e0e0e0;
+        }
+
+        .item-name a {
+            color: inherit;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .item-name a:hover {
+            color: #bb86fc;
+        }
+
+        .item-description {
+            color: #aaa;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .item-price {
+            font-size: 18px;
+            font-weight: bold;
+            color: #bb86fc;
+        }
+
+        .item-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .item-quantity {
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        .item-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .view-details-btn {
+            padding: 6px 12px;
+            background: #3700b3;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+
+        .view-details-btn:hover {
+            background: #6200ee;
+        }
+
+        /* 空状态 */
+        .empty-purchase {
+            text-align: center;
+            padding: 60px 20px;
+            color: #aaa;
+        }
+
+        .empty-purchase i {
+            font-size: 64px;
+            margin-bottom: 20px;
+            color: #555;
+        }
+
+        .empty-purchase h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #e0e0e0;
+        }
+
+        .empty-purchase p {
+            margin-bottom: 20px;
+        }
+
+        .continue-shopping {
+            display: inline-block;
+            padding: 12px 24px;
+            background: #3700b3;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+            font-weight: 500;
+        }
+
+        .continue-shopping:hover {
+            background: #6200ee;
+        }
+
+        /* 页脚 - 与首页保持一致 */
+        .footer {
+            background-color: #1e1e1e;
+            color: #e0e0e0;
+            padding: 30px 0;
+            margin-top: 50px;
+            border-top: 1px solid #333;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 200px;
+            margin-bottom: 20px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 15px;
+            font-size: 18px;
+            color: #bb86fc;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section ul li a {
+            color: #aaa;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section ul li a:hover {
+            color: #bb86fc;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+            margin-top: 20px;
+            color: #888;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .purchase-header {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+
+            .purchase-details {
+                flex-direction: column;
+            }
+
+            .item-image {
+                width: 100%;
+                height: 200px;
+            }
+
+            .item-meta {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .nav-left, .nav-right {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .top-nav {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .user-section {
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+<!-- 顶部导航栏 -->
+<header class="header">
+    <div class="container">
+        <div class="top-nav">
+            <div class="nav-left">
+                <a href="/" class="logo">邮差商城</a>
+                <a href="/">首页</a>
+                <a href="/cart">购物车</a>
+                <a href="/library">库</a>
+                <a href="/history">浏览记录</a>
+                <a href="#" class="active">购买记录</a>
+            </div>
+
+            <div class="nav-right">
+                <div class="user-section">
+                    <div class="user-avatar" id="userAvatar">
+                        <!-- 用户头像将通过JavaScript动态加载 -->
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="user-menu" id="userMenu">
+                        <a href="/user_center">用户中心</a>
+                        <a href="#" id="logoutLink">退出登录</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- 购买记录页面主体内容 -->
+<main class="purchase-content">
+    <div class="container">
+        <h1 class="page-title">我的购买记录</h1>
+
+        <!-- 页面头部 -->
+        <div class="purchase-header">
+            <div class="purchase-info">
+                <div class="purchase-count">共 <span id="purchaseCount">0</span> 笔订单</div>
+                <button class="action-btn" id="filterAllBtn">全部订单</button>
+                <button class="action-btn" id="filterCompletedBtn">已完成</button>
+                <button class="action-btn" id="filterPendingBtn">待处理</button>
+            </div>
+            <div class="purchase-actions">
+                <button class="action-btn" id="exportBtn">导出记录</button>
+            </div>
+        </div>
+
+        <!-- 购买记录列表 -->
+        <div class="purchase-list" id="purchaseList">
+            <!-- 购买记录将通过JavaScript动态加载 -->
+        </div>
+    </div>
+</main>
+
+<!-- 页脚 -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>关于我们</h3>
+                <ul>
+                    <li><a href="#">公司简介</a></li>
+                    <li><a href="#">发展历程</a></li>
+                    <li><a href="#">联系我们</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>客户服务</h3>
+                <ul>
+                    <li><a href="#">帮助中心</a></li>
+                    <li><a href="#">售后服务</a></li>
+                    <li><a href="#">在线客服</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>商务合作</h3>
+                <ul>
+                    <li><a href="#">商家入驻</a></li>
+                    <li><a href="#">市场合作</a></li>
+                    <li><a href="#">品牌合作</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>关注我们</h3>
+                <ul>
+                    <li><a href="#">微信公众号</a></li>
+                    <li><a href="#">微博</a></li>
+                    <li><a href="#">抖音</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2023 商城 版权所有
+        </div>
+    </div>
+</footer>
+
+<script>
+    // DOM元素
+    const userAvatar = document.getElementById('userAvatar');
+    const userMenu = document.getElementById('userMenu');
+    const logoutLink = document.getElementById('logoutLink');
+    const purchaseList = document.getElementById('purchaseList');
+    const purchaseCount = document.getElementById('purchaseCount');
+    const filterAllBtn = document.getElementById('filterAllBtn');
+    const filterCompletedBtn = document.getElementById('filterCompletedBtn');
+    const filterPendingBtn = document.getElementById('filterPendingBtn');
+    const exportBtn = document.getElementById('exportBtn');
+
+    // 购买记录数据
+    let purchaseData = [];
+    let currentFilter = 'all';
+
+    // 用户头像点击事件
+    userAvatar.addEventListener('click', function() {
+        userMenu.classList.toggle('active');
+    });
+
+    // 点击页面其他地方关闭用户菜单
+    document.addEventListener('click', function(event) {
+        if (!userAvatar.contains(event.target) && !userMenu.contains(event.target)) {
+            userMenu.classList.remove('active');
+        }
+    });
+
+    // 退出登录事件
+    logoutLink.addEventListener('click', function(e) {
+        e.preventDefault();
+        logout();
+    });
+
+    // 页面加载时初始化
+    window.addEventListener('DOMContentLoaded', function() {
+        console.log("购买记录页面加载完成");
+
+        // 检查登录状态
+        fetch('/api/checkLogin')
+            .then(response => response.json())
+            .then(data => {
+                if (!data.success || !data.user) {
+                    // 用户未登录，重定向到首页
+                    console.log("未登录，重定向到首页");
+                    alert('请先登录！');
+                    window.location.href = '/';
+                    return;
+                }
+
+                // 用户已登录，更新用户头像和菜单
+                updateUserAvatar(data.user);
+
+                // 加载购买记录数据
+                loadPurchaseHistory();
+            })
+            .catch(error => {
+                console.error('Error checking login status:', error);
+                alert('网络错误，请重试');
+                window.location.href = '/';
+            });
+    });
+
+    // 更新用户头像
+    function updateUserAvatar(user) {
+        console.log("更新用户头像:", user.avatar);
+
+        if (user.avatar) {
+            // 确保头像URL是完整的
+            let avatarUrl = user.avatar;
+            if (avatarUrl.startsWith('/') && !avatarUrl.startsWith('//')) {
+                // 如果是相对路径，构建完整URL
+                const baseUrl = window.location.origin;
+                avatarUrl = baseUrl + avatarUrl;
+                console.log("构建完整头像URL:", avatarUrl);
+            }
+
+            userAvatar.innerHTML = `<img src="${avatarUrl}" alt="用户头像"
+                onerror="handleAvatarError(this)"
+                onload="console.log('头像加载成功:', this.src)">`;
+        } else {
+            userAvatar.innerHTML = `<i class="fas fa-user"></i>`;
+        }
+        userAvatar.title = `已登录: ${user.name || user.username}`;
+    }
+
+    // 头像加载错误处理
+    function handleAvatarError(img) {
+        console.error("头像加载失败:", img.src);
+        img.style.display = 'none';
+        img.parentNode.innerHTML = '<i class="fas fa-user"></i>';
+    }
+
+    // 加载购买记录数据
+    function loadPurchaseHistory() {
+        // 获取购买记录 - 修改为调用用户游戏库API
+        fetch('/api/user/games')
+            .then(response => response.json())
+            .then(data => {
+                if (data.success && data.games && data.games.length > 0) {
+                    // 有购买记录，将游戏信息映射为购买记录格式
+                    purchaseData = data.games.map(game => {
+                        return {
+                            id: game.id,
+                            name: game.name,
+                            description: game.description || game.introduction || '暂无描述',
+                            price: game.purchasePrice || game.price,
+                            quantity: 1,
+                            image: game.image,
+                            purchaseTime: game.purchasedAt || '未知时间',
+                            status: 'completed' // 默认已完成状态
+                        };
+                    });
+
+                    // 按购买时间从近到远排序
+                    purchaseData.sort((a, b) => {
+                        // 将时间字符串转换为时间戳进行比较
+                        const timeA = new Date(a.purchaseTime).getTime();
+                        const timeB = new Date(b.purchaseTime).getTime();
+                        return timeB - timeA; // 降序排列，最近的在前
+                    });
+
+                    displayPurchaseItems();
+                    updatePurchaseCount();
+                } else {
+                    // 购买记录为空，显示空状态
+                    displayEmptyPurchase();
+                }
+            })
+            .catch(error => {
+                console.error('Error loading purchase history:', error);
+                // 使用模拟数据作为备选
+                loadMockPurchaseData();
+            });
+    }
+
+    // 显示购买记录
+    function displayPurchaseItems() {
+        purchaseList.innerHTML = '';
+
+        // 根据当前筛选条件过滤数据
+        const filteredData = purchaseData.filter(item => {
+            if (currentFilter === 'all') return true;
+            return item.status === currentFilter;
+        });
+
+        if (filteredData.length === 0) {
+            displayEmptyPurchase();
+            return;
+        }
+
+        filteredData.forEach(item => {
+            const purchaseItem = document.createElement('div');
+            purchaseItem.className = 'purchase-item';
+            purchaseItem.dataset.itemId = item.id;
+
+            purchaseItem.innerHTML = `
+                <div class="purchase-header-info">
+                    <div class="order-time">购买时间: ${item.purchaseTime}</div>
+                    <div class="order-status ${getStatusClass(item.status)}">${getStatusText(item.status)}</div>
+                </div>
+                <div class="purchase-details">
+                    <div class="item-image">
+                        ${item.image ? `<img src="imgs/game/${item.image}" alt="${item.name}">` :
+                '<div class="item-image-placeholder">暂无图片</div>'}
+                    </div>
+                    <div class="item-details">
+                        <div class="item-info">
+                            <h3 class="item-name">
+                                <a href="/product/${item.id}">${item.name}</a>
+                            </h3>
+                            <p class="item-description">${item.description || '暂无描述'}</p>
+                            <div class="item-price">¥${item.price.toFixed(2)}</div>
+                        </div>
+                        <div class="item-meta">
+                            <div class="item-quantity">数量: ${item.quantity}</div>
+                            <div class="item-actions">
+                                <button class="view-details-btn" data-item-id="${item.id}">查看详情</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            purchaseList.appendChild(purchaseItem);
+        });
+
+        // 绑定事件监听器
+        setupPurchaseEventListeners();
+    }
+
+    // 设置购买记录事件监听器
+    function setupPurchaseEventListeners() {
+        // 查看详情按钮
+        document.querySelectorAll('.view-details-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const itemId = this.dataset.itemId;
+                viewOrderDetails(itemId);
+            });
+        });
+    }
+
+    // 获取状态类名
+    function getStatusClass(status) {
+        switch(status) {
+            case 'completed': return 'status-completed';
+            case 'pending': return 'status-pending';
+            case 'cancelled': return 'status-cancelled';
+            default: return 'status-pending';
+        }
+    }
+
+    // 获取状态文本
+    function getStatusText(status) {
+        switch(status) {
+            case 'completed': return '已完成';
+            case 'pending': return '待处理';
+            case 'cancelled': return '已取消';
+            default: return '待处理';
+        }
+    }
+
+    // 查看订单详情
+    function viewOrderDetails(itemId) {
+        const item = purchaseData.find(item => item.id == itemId);
+        if (item) {
+            alert(`订单详情:\n\n商品: ${item.name}\n价格: ¥${item.price.toFixed(2)}\n数量: ${item.quantity}\n购买时间: ${item.purchaseTime}\n状态: ${getStatusText(item.status)}`);
+        }
+    }
+
+    // 筛选按钮事件
+    filterAllBtn.addEventListener('click', function() {
+        currentFilter = 'all';
+        updateActiveFilterButton();
+        displayPurchaseItems();
+    });
+
+    filterCompletedBtn.addEventListener('click', function() {
+        currentFilter = 'completed';
+        updateActiveFilterButton();
+        displayPurchaseItems();
+    });
+
+    filterPendingBtn.addEventListener('click', function() {
+        currentFilter = 'pending';
+        updateActiveFilterButton();
+        displayPurchaseItems();
+    });
+
+    // 更新活跃的筛选按钮
+    function updateActiveFilterButton() {
+        // 重置所有按钮
+        filterAllBtn.style.background = '#2d2d2d';
+        filterCompletedBtn.style.background = '#2d2d2d';
+        filterPendingBtn.style.background = '#2d2d2d';
+
+        // 设置当前活跃按钮
+        switch(currentFilter) {
+            case 'all':
+                filterAllBtn.style.background = '#3700b3';
+                break;
+            case 'completed':
+                filterCompletedBtn.style.background = '#3700b3';
+                break;
+            case 'pending':
+                filterPendingBtn.style.background = '#3700b3';
+                break;
+        }
+    }
+
+    // 导出记录按钮事件
+    exportBtn.addEventListener('click', function() {
+        if (purchaseData.length === 0) {
+            alert('没有购买记录可导出');
+            return;
+        }
+
+        alert('导出功能开发中...');
+    });
+
+    // 更新购买记录数量
+    function updatePurchaseCount() {
+        purchaseCount.textContent = purchaseData.length;
+    }
+
+    // 显示空购买记录状态
+    function displayEmptyPurchase() {
+        purchaseList.innerHTML = `
+            <div class="empty-purchase">
+                <i class="fas fa-shopping-bag"></i>
+                <h3>暂无购买记录</h3>
+                <p>您还没有购买过任何商品</p>
+                <a href="/" class="continue-shopping">去首页逛逛</a>
+            </div>
+        `;
+
+        // 更新购买记录数量
+        purchaseCount.textContent = '0';
+    }
+
+    // 加载模拟购买记录数据（作为备选方案）
+    function loadMockPurchaseData() {
+        // 生成模拟数据，包含购买时间信息
+        purchaseData = [
+            {
+                id: 1,
+                name: '优质狗粮',
+                description: '营养均衡配方，适合各种体型犬类',
+                price: 129.99,
+                quantity: 2,
+                image: null,
+                purchaseTime: '2023-10-15 14:30:25',
+                status: 'completed'
+            },
+            {
+                id: 2,
+                name: '猫咪玩具',
+                description: '逗猫棒套装，包含多种玩具',
+                price: 45.50,
+                quantity: 1,
+                image: null,
+                purchaseTime: '2023-10-12 09:15:42',
+                status: 'completed'
+            },
+            {
+                id: 3,
+                name: '宠物窝',
+                description: '舒适保暖，适合中小型宠物',
+                price: 89.99,
+                quantity: 1,
+                image: null,
+                purchaseTime: '2023-10-08 16:45:18',
+                status: 'completed'
+            },
+            {
+                id: 4,
+                name: '宠物洗护套装',
+                description: '专业护理，温和不刺激',
+                price: 68.00,
+                quantity: 1,
+                image: null,
+                purchaseTime: '2023-10-05 11:20:33',
+                status: 'completed'
+            },
+            {
+                id: 5,
+                name: '宠物牵引绳',
+                description: '耐用舒适，多种尺寸可选',
+                price: 35.00,
+                quantity: 2,
+                image: null,
+                purchaseTime: '2023-10-02 13:55:07',
+                status: 'pending'
+            }
+        ];
+
+        // 按购买时间从近到远排序
+        purchaseData.sort((a, b) => {
+            const timeA = new Date(a.purchaseTime).getTime();
+            const timeB = new Date(b.purchaseTime).getTime();
+            return timeB - timeA; // 降序排列，最近的在前
+        });
+
+        displayPurchaseItems();
+        updatePurchaseCount();
+        updateActiveFilterButton();
+    }
+
+    // 退出登录函数
+    function logout() {
+        fetch('/api/logout', {
+            method: 'POST'
+        })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    window.location.href = '/';
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                window.location.href = '/';
+            });
+    }
+</script>
+</body>
+</html>

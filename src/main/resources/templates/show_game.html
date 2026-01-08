@@ -1,0 +1,1702 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>商品详情 - 暗色调设计</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Microsoft YaHei', sans-serif;
+        }
+
+        body {
+            background-color: #121212;
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* 顶部导航栏 */
+        .header {
+            background-color: #1e1e1e;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #bb86fc;
+        }
+
+        .nav-left {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-left a {
+            text-decoration: none;
+            color: #e0e0e0;
+            font-weight: 500;
+            padding: 5px 10px;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+
+        .nav-left a:hover {
+            background-color: #2d2d2d;
+            color: #bb86fc;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .user-section {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #3700b3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            cursor: pointer;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .user-avatar:hover {
+            background-color: #6200ee;
+        }
+
+        .user-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .user-menu {
+            position: absolute;
+            top: 50px;
+            right: 0;
+            background: #1e1e1e;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            border-radius: 4px;
+            width: 150px;
+            padding: 10px 0;
+            display: none;
+            z-index: 10;
+            border: 1px solid #333;
+        }
+
+        .user-menu.active {
+            display: block;
+        }
+
+        .user-menu a {
+            display: block;
+            padding: 10px 15px;
+            text-decoration: none;
+            color: #e0e0e0;
+            transition: all 0.3s;
+        }
+
+        .user-menu a:hover {
+            background-color: #2d2d2d;
+            color: #bb86fc;
+        }
+
+        .history-links a {
+            text-decoration: none;
+            color: #aaa;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .history-links a:hover {
+            color: #bb86fc;
+        }
+
+        /* 面包屑导航 */
+        .breadcrumb {
+            padding: 15px 0;
+            font-size: 14px;
+            color: #aaa;
+        }
+
+        .breadcrumb a {
+            color: #bb86fc;
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        /* 商品详情区域 */
+        .product-detail {
+            display: flex;
+            gap: 40px;
+            margin: 30px 0;
+        }
+
+        .product-gallery {
+            flex: 1;
+        }
+
+        .main-image {
+            width: 100%;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            background-color: #2d2d2d;
+            margin-bottom: 15px;
+        }
+
+        .main-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .product-info {
+            flex: 1;
+        }
+
+        .product-title {
+            font-size: 28px;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .product-categories {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .category-tag {
+            background-color: #2d2d2d;
+            padding: 4px 10px;
+            border-radius: 20px;
+            color: #aaa;
+        }
+
+        .category-tag.main-category {
+            background-color: #3700b3;
+            color: #fff;
+        }
+
+        .product-price {
+            font-size: 32px;
+            color: #bb86fc;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        .product-description {
+            margin-bottom: 30px;
+            line-height: 1.8;
+            color: #ccc;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-add-cart {
+            background-color: #2d2d2d;
+            color: #e0e0e0;
+            border: 1px solid #444;
+        }
+
+        .btn-add-cart:hover {
+            background-color: #3d3d3d;
+            border-color: #bb86fc;
+        }
+
+        .btn-buy {
+            background-color: #bb86fc;
+            color: #121212;
+        }
+
+        .btn-buy:hover {
+            background-color: #9c6de0;
+        }
+
+        .product-meta {
+            border-top: 1px solid #333;
+            padding-top: 20px;
+        }
+
+        .meta-item {
+            display: flex;
+            margin-bottom: 10px;
+        }
+
+        .meta-label {
+            width: 120px;
+            color: #aaa;
+        }
+
+        .meta-value {
+            flex: 1;
+            color: #e0e0e0;
+        }
+
+        /* 页脚 */
+        .footer {
+            background-color: #1e1e1e;
+            color: #e0e0e0;
+            padding: 30px 0;
+            margin-top: 50px;
+            border-top: 1px solid #333;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 200px;
+            margin-bottom: 20px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 15px;
+            font-size: 18px;
+            color: #bb86fc;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section ul li a {
+            color: #aaa;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section ul li a:hover {
+            color: #bb86fc;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+            margin-top: 20px;
+            color: #888;
+        }
+
+        /* 模态框 */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #1e1e1e;
+            border-radius: 8px;
+            width: 100%;
+            max-width: 450px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            animation: modalFadeIn 0.3s;
+            border: 1px solid #333;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #333;
+        }
+
+        .modal-title {
+            font-size: 22px;
+            color: #e0e0e0;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #888;
+            transition: color 0.3s;
+        }
+
+        .close-btn:hover {
+            color: #bb86fc;
+        }
+
+        /* 表单样式 - 与首页保持一致 */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #e0e0e0;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #444;
+            border-radius: 4px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+            background-color: #2d2d2d;
+            color: #e0e0e0;
+        }
+
+        .form-control:focus {
+            border-color: #bb86fc;
+            outline: none;
+        }
+
+        .form-control::placeholder {
+            color: #888;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: #bb86fc;
+            color: #121212;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            font-weight: bold;
+        }
+
+        .submit-btn:hover {
+            background-color: #9c6de0;
+        }
+
+        .submit-btn:disabled {
+            background-color: #555;
+            cursor: not-allowed;
+            color: #888;
+        }
+
+        .form-footer {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 14px;
+            color: #aaa;
+        }
+
+        .form-footer a {
+            color: #bb86fc;
+            text-decoration: none;
+        }
+
+        .form-footer a:hover {
+            text-decoration: underline;
+        }
+
+        .error-message {
+            color: #cf6679;
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .success-message {
+            color: #03dac6;
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        /* 头像上传样式 */
+        .avatar-upload {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .avatar-preview {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background-color: #2d2d2d;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            overflow: hidden;
+            border: 2px solid #444;
+        }
+
+        .avatar-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .avatar-placeholder {
+            color: #888;
+            font-size: 14px;
+        }
+
+        .file-input-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+
+        .file-input {
+            position: absolute;
+            left: 0;
+            top: 0;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        .file-input-btn {
+            padding: 10px 20px;
+            background-color: #3700b3;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .file-input-btn:hover {
+            background-color: #6200ee;
+        }
+
+        .form-tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #333;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 12px;
+            background: none;
+            border: none;
+            color: #aaa;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active {
+            color: #bb86fc;
+            border-bottom: 2px solid #bb86fc;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .product-detail {
+                flex-direction: column;
+            }
+
+            .nav-left, .nav-right {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .top-nav {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .user-section {
+                margin-top: 10px;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .modal-content {
+                margin: 20px;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+<!-- 顶部导航栏 -->
+<header class="header">
+    <div class="container">
+        <div class="top-nav">
+            <div class="nav-left">
+                <div class="logo">邮差商城</div>
+                <a href="/">首页</a>
+                <a href="/cart">购物车</a>
+                <a href="/library">库</a>
+            </div>
+
+            <div class="nav-right">
+                <div class="user-section">
+                    <div class="history-links">
+                        <a href="/history">浏览记录</a>
+                        <span>|</span>
+                        <a href="/buy_history">购买记录</a>
+                    </div>
+                    <div class="user-avatar" id="userAvatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="user-menu" id="userMenu">
+                        <a href="#" id="loginLink">登录</a>
+                        <a href="#" id="registerLink">注册</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- 面包屑导航 -->
+<div class="container">
+    <div class="breadcrumb">
+        <a href="/">首页</a> &gt;
+        <a href="/category/1">游戏</a> &gt;
+        <a href="/category/2">角色扮演</a> &gt;
+        <span>商品详情</span>
+    </div>
+</div>
+
+<!-- 商品详情区域 -->
+<div class="container">
+    <div class="product-detail">
+        <div class="product-gallery">
+            <div class="main-image">
+                <img id="mainProductImage" src="https://via.placeholder.com/600x400/2d2d2d/bb86fc?text=游戏主图" alt="游戏主图">
+            </div>
+        </div>
+
+        <div class="product-info">
+            <h1 class="product-title" id="productTitle">加载中...</h1>
+
+            <div class="product-categories" id="productCategories">
+                <div class="category-tag main-category">游戏</div>
+            </div>
+
+            <div class="product-price" id="productPrice">加载中...</div>
+
+            <div class="product-description" id="productDescription">
+                <p>商品信息加载中...</p>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn btn-add-cart" id="addToCart">
+                    <i class="fas fa-shopping-cart"></i>
+                    加入购物车
+                </button>
+                <button class="btn btn-buy" id="buyNow">
+                    <i class="fas fa-credit-card"></i>
+                    立即购买
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 登录注册模态框 -->
+<div class="modal" id="authModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2 class="modal-title" id="modalTitle">用户登录</h2>
+            <button class="close-btn" id="closeModal">&times;</button>
+        </div>
+
+        <div class="form-tabs">
+            <button class="tab-btn active" id="loginTabBtn">登录</button>
+            <button class="tab-btn" id="registerTabBtn">注册</button>
+        </div>
+
+        <!-- 登录表单 -->
+        <div class="tab-content active" id="loginTab">
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginUsername">账号</label>
+                    <input type="text" id="loginUsername" class="form-control" placeholder="请输入账号">
+                    <div class="error-message" id="loginUsernameError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="loginPassword">密码</label>
+                    <input type="password" id="loginPassword" class="form-control" placeholder="请输入密码">
+                    <div class="error-message" id="loginPasswordError"></div>
+                </div>
+
+                <button type="submit" id="loginBtn" class="submit-btn">登录</button>
+            </form>
+        </div>
+
+        <!-- 注册表单 -->
+        <div class="tab-content" id="registerTab">
+            <form id="registerForm">
+                <div class="avatar-upload">
+                    <div class="avatar-preview" id="avatarPreview">
+                        <div class="avatar-placeholder">头像预览</div>
+                    </div>
+                    <div class="file-input-wrapper">
+                        <button type="button" class="file-input-btn">选择头像</button>
+                        <input type="file" id="avatarInput" class="file-input" accept="image/*">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="registerUsername">用户名</label>
+                    <input type="text" id="registerUsername" class="form-control" placeholder="请输入用户名">
+                    <div class="error-message" id="registerUsernameError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="registerPassword">密码</label>
+                    <input type="password" id="registerPassword" class="form-control" placeholder="请输入密码">
+                    <div class="error-message" id="registerPasswordError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="registerName">昵称</label>
+                    <input type="text" id="registerName" class="form-control" placeholder="请输入昵称">
+                    <div class="error-message" id="registerNameError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="registerPhone">手机号</label>
+                    <input type="text" id="registerPhone" class="form-control" placeholder="请输入手机号">
+                    <div class="error-message" id="registerPhoneError"></div>
+                </div>
+
+                <button type="submit" id="registerBtn" class="submit-btn">注册</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- 页脚 -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>关于我们</h3>
+                <ul>
+                    <li><a href="#">公司简介</a></li>
+                    <li><a href="#">发展历程</a></li>
+                    <li><a href="#">联系我们</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>客户服务</h3>
+                <ul>
+                    <li><a href="#">帮助中心</a></li>
+                    <li><a href="#">售后服务</a></li>
+                    <li><a href="#">在线客服</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>商务合作</h3>
+                <ul>
+                    <li><a href="#">商家入驻</a></li>
+                    <li><a href="#">市场合作</a></li>
+                    <li><a href="#">品牌合作</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>关注我们</h3>
+                <ul>
+                    <li><a href="#">微信公众号</a></li>
+                    <li><a href="#">微博</a></li>
+                    <li><a href="#">抖音</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2023 邮差商城 版权所有
+        </div>
+    </div>
+</footer>
+
+<script>
+    // DOM元素
+    const userAvatar = document.getElementById('userAvatar');
+    const userMenu = document.getElementById('userMenu');
+    const loginLink = document.getElementById('loginLink');
+    const registerLink = document.getElementById('registerLink');
+    const authModal = document.getElementById('authModal');
+    const closeModal = document.getElementById('closeModal');
+    const addToCartBtn = document.getElementById('addToCart');
+    const buyNowBtn = document.getElementById('buyNow');
+
+    // 登录表单元素
+    const loginForm = document.getElementById('loginForm');
+    const loginUsername = document.getElementById('loginUsername');
+    const loginPassword = document.getElementById('loginPassword');
+    const loginBtn = document.getElementById('loginBtn');
+    const loginUsernameError = document.getElementById('loginUsernameError');
+    const loginPasswordError = document.getElementById('loginPasswordError');
+
+    // 注册表单元素
+    const registerForm = document.getElementById('registerForm');
+    const registerUsername = document.getElementById('registerUsername');
+    const registerPassword = document.getElementById('registerPassword');
+    const registerName = document.getElementById('registerName');
+    const registerPhone = document.getElementById('registerPhone');
+    const registerBtn = document.getElementById('registerBtn');
+    const registerUsernameError = document.getElementById('registerUsernameError');
+    const registerPasswordError = document.getElementById('registerPasswordError');
+    const registerNameError = document.getElementById('registerNameError');
+    const registerPhoneError = document.getElementById('registerPhoneError');
+
+    // 头像上传元素
+    const avatarInput = document.getElementById('avatarInput');
+    const avatarPreview = document.getElementById('avatarPreview');
+
+    // 选项卡元素
+    const loginTabBtn = document.getElementById('loginTabBtn');
+    const registerTabBtn = document.getElementById('registerTabBtn');
+    const loginTab = document.getElementById('loginTab');
+    const registerTab = document.getElementById('registerTab');
+    const modalTitle = document.getElementById('modalTitle');
+
+    // 主图元素
+    const mainImage = document.getElementById('mainProductImage');
+
+    // 全局变量
+    let isGameOwned = false;
+    let currentGameId = null;
+
+    // 用户头像点击事件
+    userAvatar.addEventListener('click', function() {
+        userMenu.classList.toggle('active');
+    });
+
+    // 点击页面其他地方关闭用户菜单
+    document.addEventListener('click', function(event) {
+        if (!userAvatar.contains(event.target) && !userMenu.contains(event.target)) {
+            userMenu.classList.remove('active');
+        }
+    });
+
+    // 登录链接点击事件
+    loginLink.addEventListener('click', function(e) {
+        e.preventDefault();
+        showLoginTab();
+        authModal.classList.add('active');
+    });
+
+    // 注册链接点击事件
+    registerLink.addEventListener('click', function(e) {
+        e.preventDefault();
+        showRegisterTab();
+        authModal.classList.add('active');
+    });
+
+    // 关闭模态框
+    closeModal.addEventListener('click', function() {
+        authModal.classList.remove('active');
+        resetForms();
+    });
+
+    // 点击模态框外部关闭
+    authModal.addEventListener('click', function(e) {
+        if (e.target === authModal) {
+            authModal.classList.remove('active');
+            resetForms();
+        }
+    });
+
+    // 选项卡切换
+    loginTabBtn.addEventListener('click', function() {
+        showLoginTab();
+    });
+
+    registerTabBtn.addEventListener('click', function() {
+        showRegisterTab();
+    });
+
+    // 显示登录选项卡
+    function showLoginTab() {
+        loginTabBtn.classList.add('active');
+        registerTabBtn.classList.remove('active');
+        loginTab.classList.add('active');
+        registerTab.classList.remove('active');
+        modalTitle.textContent = '用户登录';
+    }
+
+    // 显示注册选项卡
+    function showRegisterTab() {
+        loginTabBtn.classList.remove('active');
+        registerTabBtn.classList.add('active');
+        loginTab.classList.remove('active');
+        registerTab.classList.add('active');
+        modalTitle.textContent = '用户注册';
+    }
+
+    // 头像上传预览
+    avatarInput.addEventListener('change', function() {
+        const file = this.files[0];
+        if (file) {
+            const reader = new FileReader();
+
+            reader.addEventListener('load', function() {
+                avatarPreview.innerHTML = '';
+                const img = document.createElement('img');
+                img.src = reader.result;
+                avatarPreview.appendChild(img);
+            });
+
+            reader.readAsDataURL(file);
+        }
+    });
+
+    // 登录表单提交
+    loginForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const username = loginUsername.value.trim();
+        const password = loginPassword.value.trim();
+
+        // 前端验证
+        let isValid = true;
+
+        if (!username) {
+            showError(loginUsernameError, '请输入账号');
+            isValid = false;
+        } else {
+            hideError(loginUsernameError);
+        }
+
+        if (!password) {
+            showError(loginPasswordError, '请输入密码');
+            isValid = false;
+        } else {
+            hideError(loginPasswordError);
+        }
+
+        if (isValid) {
+            // 发送登录请求到后端
+            loginToBackend(username, password);
+        }
+    });
+
+    // 注册表单提交
+    registerForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const username = registerUsername.value.trim();
+        const password = registerPassword.value.trim();
+        const name = registerName.value.trim();
+        const phone = registerPhone.value.trim();
+        const avatarFile = avatarInput.files[0];
+
+        // 前端验证
+        let isValid = true;
+
+        if (!username) {
+            showError(registerUsernameError, '请输入用户名');
+            isValid = false;
+        } else if (username.length < 3) {
+            showError(registerUsernameError, '用户名至少3个字符');
+            isValid = false;
+        } else {
+            hideError(registerUsernameError);
+        }
+
+        if (!password) {
+            showError(registerPasswordError, '请输入密码');
+            isValid = false;
+        } else if (password.length < 6) {
+            showError(registerPasswordError, '密码至少6个字符');
+            isValid = false;
+        } else {
+            hideError(registerPasswordError);
+        }
+
+        if (!name) {
+            showError(registerNameError, '请输入昵称');
+            isValid = false;
+        } else {
+            hideError(registerNameError);
+        }
+
+        if (!phone) {
+            showError(registerPhoneError, '请输入手机号');
+            isValid = false;
+        } else if (!/^1[3-9]\d{9}$/.test(phone)) {
+            showError(registerPhoneError, '请输入正确的手机号');
+            isValid = false;
+        } else {
+            hideError(registerPhoneError);
+        }
+
+        if (isValid) {
+            // 发送注册请求到后端
+            registerToBackend(username, password, name, phone, avatarFile);
+        }
+    });
+
+    // 向后端发送登录请求
+    function loginToBackend(username, password) {
+        // 显示加载状态
+        loginBtn.disabled = true;
+        loginBtn.textContent = '登录中...';
+
+        // 创建登录数据
+        const loginData = {
+            username: username,
+            password: password
+        };
+
+        // 发送POST请求到后端
+        fetch('/api/login', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(loginData)
+        })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    loginSuccess(data.user);
+                } else {
+                    showError(loginUsernameError, data.message || '登录失败');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                showError(loginUsernameError, '网络错误，请重试');
+            })
+            .finally(() => {
+                loginBtn.disabled = false;
+                loginBtn.textContent = '登录';
+            });
+    }
+
+    // 向后端发送注册请求
+    function registerToBackend(username, password, name, phone, avatarFile) {
+        // 显示加载状态
+        registerBtn.disabled = true;
+        registerBtn.textContent = '注册中...';
+
+        // 创建表单数据
+        const formData = new FormData();
+        formData.append('username', username);
+        formData.append('password', password);
+        formData.append('name', name);
+        formData.append('phone', phone);
+
+        if (avatarFile) {
+            formData.append('avatar', avatarFile);
+        }
+
+        // 发送POST请求到后端
+        fetch('/api/register', {
+            method: 'POST',
+            body: formData
+        })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    // 注册成功，自动登录或提示用户登录
+                    alert('注册成功！请登录您的账号');
+                    showLoginTab();
+                    resetForms();
+                } else {
+                    showError(registerUsernameError, data.message || '注册失败');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                showError(registerUsernameError, '网络错误，请重试');
+            })
+            .finally(() => {
+                registerBtn.disabled = false;
+                registerBtn.textContent = '注册';
+            });
+    }
+
+    // 登录成功
+    function loginSuccess(user) {
+        console.log("登录成功，用户信息:", user);
+
+        // 更新用户界面 - 显示用户头像
+        updateUserAvatar(user);
+
+        // 更新用户菜单
+        userMenu.innerHTML = `
+            <a href="/user_center" id="userCenter">用户中心</a>
+            <a href="#" id="logoutLink">退出登录</a>
+        `;
+
+        // 添加退出登录事件
+        document.getElementById('logoutLink').addEventListener('click', function(e) {
+            e.preventDefault();
+            logout();
+        });
+
+        // 关闭模态框
+        authModal.classList.remove('active');
+        resetForms();
+
+        // 显示登录成功消息
+        showNotification(`登录成功！欢迎 ${user.name || user.username}`, 'success');
+
+        // 检查游戏拥有状态
+        if (currentGameId) {
+            checkGameOwnership();
+        }
+    }
+
+    // 更新用户头像显示
+    function updateUserAvatar(user) {
+        console.log("更新用户头像:", user.avatar);
+
+        if (user.avatar) {
+            // 确保头像URL是完整的
+            let avatarUrl = user.avatar;
+            if (avatarUrl.startsWith('/') && !avatarUrl.startsWith('//')) {
+                // 如果是相对路径，构建完整URL
+                const baseUrl = window.location.origin;
+                avatarUrl = baseUrl + avatarUrl;
+                console.log("构建完整头像URL:", avatarUrl);
+            }
+
+            userAvatar.innerHTML = `<img src="${avatarUrl}" alt="用户头像"
+            onerror="handleAvatarError(this)"
+            onload="console.log('头像加载成功:', this.src)">`;
+        } else {
+            userAvatar.innerHTML = `<i class="fas fa-user"></i>`;
+        }
+        userAvatar.title = `已登录: ${user.name || user.username}`;
+    }
+
+    // 头像加载错误处理
+    function handleAvatarError(img) {
+        console.error("头像加载失败:", img.src);
+        img.style.display = 'none';
+        img.parentNode.innerHTML = '<i class="fas fa-user"></i>';
+    }
+
+    // 加入购物车按钮点击事件
+    addToCartBtn.addEventListener('click', function() {
+        // 检查是否已拥有该游戏
+        if (isGameOwned) {
+            showNotification('您已经拥有此游戏，无需重复购买', 'info');
+            return;
+        }
+
+        // 检查登录状态
+        fetch('/api/checkLogin')
+            .then(response => response.json())
+            .then(data => {
+                if (data.success && data.user) {
+                    // 用户已登录，执行加入购物车操作
+                    addToCart();
+                } else {
+                    // 用户未登录，显示提示并打开登录模态框
+                    showNotification('请先登录！', 'warning');
+                    showLoginTab();
+                    authModal.classList.add('active');
+                }
+            })
+            .catch(error => {
+                console.error('Error checking login status:', error);
+                showNotification('网络错误，请重试', 'error');
+            });
+    });
+
+    // 立即购买按钮点击事件
+    buyNowBtn.addEventListener('click', function() {
+        // 检查是否已拥有该游戏
+        if (isGameOwned) {
+            showNotification('您已经拥有此游戏，无需重复购买', 'info');
+            return;
+        }
+
+        // 检查登录状态
+        fetch('/api/checkLogin')
+            .then(response => response.json())
+            .then(data => {
+                if (data.success && data.user) {
+                    // 用户已登录，执行购买操作
+                    buyNow();
+                } else {
+                    // 用户未登录，显示提示并打开登录模态框
+                    showNotification('请先登录！', 'warning');
+                    showLoginTab();
+                    authModal.classList.add('active');
+                }
+            })
+            .catch(error => {
+                console.error('Error checking login status:', error);
+                showNotification('网络错误，请重试', 'error');
+            });
+    });
+
+    // 加入购物车函数
+    function addToCart() {
+        const productName = document.getElementById('productTitle').textContent;
+
+        // 发送请求到后端
+        fetch('/api/cart/add', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                productId: currentGameId,
+                quantity: 1
+            })
+        })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    showNotification('商品已成功加入购物车！', 'success');
+                } else {
+                    showNotification('加入购物车失败：' + (data.message || '未知错误'), 'error');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                showNotification('网络错误，请重试', 'error');
+            });
+    }
+
+    // 显示通知函数
+    function showNotification(message, type) {
+        // 移除现有的通知
+        const existingNotification = document.querySelector('.notification');
+        if (existingNotification) {
+            existingNotification.remove();
+        }
+
+        // 创建新通知
+        const notification = document.createElement('div');
+        notification.className = `notification ${type}`;
+        notification.innerHTML = `
+        <div class="notification-content">
+            <i class="fas ${getNotificationIcon(type)}"></i>
+            <span>${message}</span>
+        </div>
+    `;
+
+        // 添加样式
+        notification.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: ${getNotificationBgColor(type)};
+        color: white;
+        padding: 15px 20px;
+        border-radius: 4px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        z-index: 10000;
+        animation: slideIn 0.3s ease-out;
+        border-left: 4px solid ${getNotificationBorderColor(type)};
+        max-width: 300px;
+    `;
+
+        document.body.appendChild(notification);
+
+        // 3秒后自动移除
+        setTimeout(() => {
+            if (notification.parentNode) {
+                notification.remove();
+            }
+        }, 3000);
+    }
+
+    // 获取通知图标
+    function getNotificationIcon(type) {
+        switch (type) {
+            case 'success': return 'fa-check-circle';
+            case 'error': return 'fa-exclamation-circle';
+            case 'warning': return 'fa-exclamation-triangle';
+            case 'info': return 'fa-info-circle';
+            default: return 'fa-info-circle';
+        }
+    }
+
+    // 获取通知背景颜色
+    function getNotificationBgColor(type) {
+        switch (type) {
+            case 'success': return '#1e1e1e';
+            case 'error': return '#cf6679';
+            case 'warning': return '#ff9800';
+            case 'info': return '#2196f3';
+            default: return '#1e1e1e';
+        }
+    }
+
+    // 获取通知边框颜色
+    function getNotificationBorderColor(type) {
+        switch (type) {
+            case 'success': return '#03dac6';
+            case 'error': return '#ff5252';
+            case 'warning': return '#ffc107';
+            case 'info': return '#2196f3';
+            default: return '#bb86fc';
+        }
+    }
+
+    // 添加CSS动画
+    const style = document.createElement('style');
+    style.textContent = `
+    @keyframes slideIn {
+        from {
+            transform: translateX(100%);
+            opacity: 0;
+        }
+        to {
+            transform: translateX(0);
+            opacity: 1;
+        }
+    }
+
+    .notification-content {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .notification.success {
+        background: #1e1e1e;
+        border-left-color: #03dac6;
+    }
+
+    .notification.error {
+        background: #1e1e1e;
+        border-left-color: #cf6679;
+    }
+
+    .notification.warning {
+        background: #1e1e1e;
+        border-left-color: #ff9800;
+    }
+
+    .notification.info {
+        background: #1e1e1e;
+        border-left-color: #2196f3;
+    }
+
+    /* 开始游戏按钮样式 */
+    .btn-start-game {
+        background-color: #4CAF50 !important;
+        color: white !important;
+    }
+
+    .btn-start-game:hover {
+        background-color: #45a049 !important;
+    }
+
+    .owned-badge {
+        background-color: #4CAF50;
+        color: white;
+        padding: 4px 8px;
+        border-radius: 4px;
+        font-size: 12px;
+        margin-left: 10px;
+        display: inline-block;
+    }
+`;
+    document.head.appendChild(style);
+
+    // 立即购买函数
+    function buyNow() {
+        // 从页面获取价格信息
+        const priceText = document.getElementById('productPrice').textContent;
+        // 提取数字部分，移除 "￥" 符号
+        const purchasePrice = parseInt(priceText.replace(/[^\d]/g, '')) || 0;
+
+        // 显示确认购买对话框
+        const productName = document.getElementById('productTitle').textContent;
+        if (confirm(`确定要购买《${productName}》吗？\n价格：${priceText}`)) {
+            // 发送请求到后端
+            fetch('/api/library/add', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    productId: currentGameId,
+                    purchasePrice: purchasePrice,
+                    quantity: 1
+                })
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        showNotification(data.message || '购买成功！游戏已添加到您的库中', 'success');
+                        // 更新按钮状态为已拥有
+                        updateButtonsForOwnedGame();
+                    } else {
+                        showNotification('购买失败：' + (data.message || '未知错误'), 'error');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    showNotification('网络错误，请重试', 'error');
+                });
+        }
+    }
+
+    // 从URL路径中获取游戏ID
+    function getGameIdFromPath() {
+        const pathParts = window.location.pathname.split('/');
+        return pathParts[pathParts.length - 1];
+    }
+
+    // 页面加载时获取商品详情
+    window.addEventListener('DOMContentLoaded', function() {
+        // 获取游戏ID
+        currentGameId = getGameIdFromPath();
+
+        if (currentGameId && !isNaN(currentGameId)) {
+            // 获取游戏详情
+            fetch(`/get_game_by_id?id=${currentGameId}`)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok');
+                    }
+                    return response.json();
+                })
+                .then(game => {
+                    // 更新页面内容
+                    updateProductDetails(game);
+                })
+                .catch(error => {
+                    console.error('Error fetching product details:', error);
+                    document.getElementById('productTitle').textContent = '加载失败';
+                    document.getElementById('productDescription').innerHTML = '<p>商品信息加载失败，请刷新页面重试</p>';
+                });
+        } else {
+            document.getElementById('productTitle').textContent = '无效的商品ID';
+            document.getElementById('productDescription').innerHTML = '<p>无法获取商品信息，请检查URL是否正确</p>';
+        }
+
+        // 检查登录状态和游戏拥有状态
+        checkLoginStatus();
+    });
+
+    // 检查游戏拥有状态
+    function checkGameOwnership() {
+        if (!currentGameId) return;
+
+        fetch(`/api/library/check/${currentGameId}`)
+            .then(response => response.json())
+            .then(data => {
+                if (data.success && data.owned) {
+                    isGameOwned = true;
+                    updateButtonsForOwnedGame();
+                }
+            })
+            .catch(error => {
+                console.error('Error checking game ownership:', error);
+            });
+    }
+
+    // 更新按钮为已拥有状态
+    function updateButtonsForOwnedGame() {
+        isGameOwned = true;
+
+        // 隐藏原有的按钮
+        addToCartBtn.style.display = 'none';
+        buyNowBtn.style.display = 'none';
+
+        // 创建开始游戏按钮
+        const startGameBtn = document.createElement('button');
+        startGameBtn.className = 'btn btn-start-game';
+        startGameBtn.id = 'startGameBtn';
+        startGameBtn.innerHTML = '<i class="fas fa-play"></i> 开始游戏';
+
+        // 添加到按钮区域
+        const actionButtons = document.querySelector('.action-buttons');
+        actionButtons.appendChild(startGameBtn);
+
+        // 添加开始游戏按钮点击事件
+        startGameBtn.addEventListener('click', function() {
+            // 这里可以跳转到游戏页面或执行游戏启动逻辑
+            showNotification('游戏启动中...', 'info');
+            // 模拟游戏启动
+            setTimeout(() => {
+                showNotification('游戏已启动，祝您游戏愉快！', 'success');
+            }, 1000);
+        });
+
+        // 在商品标题旁添加已拥有标识
+        const productTitle = document.getElementById('productTitle');
+        const ownedBadge = document.createElement('span');
+        ownedBadge.className = 'owned-badge';
+        ownedBadge.textContent = '已拥有';
+        productTitle.appendChild(ownedBadge);
+    }
+
+    // 更新商品详情
+    function updateProductDetails(game) {
+        // 更新标题
+        document.getElementById('productTitle').textContent = game.name;
+
+        // 更新价格
+        document.getElementById('productPrice').textContent = `￥${(game.price).toFixed(2)}`;
+
+        // 更新描述
+        const descriptionElement = document.getElementById('productDescription');
+        if (game.introduction) {
+            descriptionElement.innerHTML = `<p>${game.introduction.replace(/\n/g, '</p><p>')}</p>`;
+        } else if (game.shortDescription) {
+            descriptionElement.innerHTML = `<p>${game.shortDescription}</p>`;
+        } else {
+            descriptionElement.innerHTML = '<p>暂无详细描述</p>';
+        }
+
+        // 更新图片
+        if (game.img) {
+            const imagePath = game.img.startsWith('http') ? game.img : `/imgs/game/${game.img}`;
+            mainImage.src = imagePath;
+            mainImage.alt = game.name;
+        }
+
+        // 更新分类信息
+        updateCategoryInfo(game);
+
+        // 更新面包屑导航
+        updateBreadcrumb(game);
+
+        // 更新页面标题
+        document.title = `${game.name} - 商品详情 - 邮差商城`;
+    }
+
+    // 更新分类信息
+    function updateCategoryInfo(game) {
+        const categoriesContainer = document.getElementById('productCategories');
+        categoriesContainer.innerHTML = '';
+
+        if (game.categoryName) {
+            const mainCategory = document.createElement('div');
+            mainCategory.className = 'category-tag main-category';
+            mainCategory.textContent = game.categoryName;
+            categoriesContainer.appendChild(mainCategory);
+        }
+
+        if (game.productName) {
+            const subCategory = document.createElement('div');
+            subCategory.className = 'category-tag';
+            subCategory.textContent = game.productName;
+            categoriesContainer.appendChild(subCategory);
+        }
+
+        // 如果没有分类信息，显示默认分类
+        if (categoriesContainer.children.length === 0) {
+            const defaultCategory = document.createElement('div');
+            defaultCategory.className = 'category-tag main-category';
+            defaultCategory.textContent = '游戏';
+            categoriesContainer.appendChild(defaultCategory);
+        }
+    }
+
+    // 更新面包屑导航
+    function updateBreadcrumb(game) {
+        const breadcrumb = document.querySelector('.breadcrumb');
+        let breadcrumbHtml = '<a href="/">首页</a> &gt; ';
+
+        if (game.categoryName) {
+            breadcrumbHtml += `<a href="/category/${game.categoryName}">${game.categoryName}</a> &gt; `;
+        }
+
+        if (game.productName) {
+            breadcrumbHtml += `<a href="/category/${game.productName}">${game.productName}</a> &gt; `;
+        }
+
+        breadcrumbHtml += `<span>${game.name}</span>`;
+        breadcrumb.innerHTML = breadcrumbHtml;
+    }
+
+    // 检查登录状态
+    function checkLoginStatus() {
+        fetch('/api/checkLogin')
+            .then(response => response.json())
+            .then(data => {
+                if (data.success && data.user) {
+                    updateUserAvatar(data.user);
+                    updateUserMenu();
+                    // 检查游戏拥有状态
+                    checkGameOwnership();
+                }
+            })
+            .catch(error => {
+                console.error('Error checking login status:', error);
+            });
+    }
+
+    // 更新用户菜单
+    function updateUserMenu() {
+        userMenu.innerHTML = `
+        <a href="/user_center" id="userCenter">用户中心</a>
+        <a href="#" id="logoutLink">退出登录</a>
+    `;
+
+        document.getElementById('logoutLink').addEventListener('click', function(e) {
+            e.preventDefault();
+            logout();
+        });
+    }
+
+    // 退出登录函数
+    function logout() {
+        fetch('/api/logout', {
+            method: 'POST'
+        })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    // 退出成功，刷新页面
+                    window.location.reload();
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                window.location.reload();
+            });
+    }
+
+    // 重置表单
+    function resetForms() {
+        // 重置登录表单
+        loginUsername.value = '';
+        loginPassword.value = '';
+        hideError(loginUsernameError);
+        hideError(loginPasswordError);
+        loginBtn.disabled = false;
+        loginBtn.textContent = '登录';
+
+        // 重置注册表单
+        registerUsername.value = '';
+        registerPassword.value = '';
+        registerName.value = '';
+        registerPhone.value = '';
+        avatarInput.value = '';
+        avatarPreview.innerHTML = '<div class="avatar-placeholder">头像预览</div>';
+        hideError(registerUsernameError);
+        hideError(registerPasswordError);
+        hideError(registerNameError);
+        hideError(registerPhoneError);
+        registerBtn.disabled = false;
+        registerBtn.textContent = '注册';
+    }
+
+    // 显示错误消息
+    function showError(element, message) {
+        element.textContent = message;
+        element.style.display = 'block';
+    }
+
+    // 隐藏错误消息
+    function hideError(element) {
+        element.style.display = 'none';
+    }
+</script>
+</body>
+</html>
